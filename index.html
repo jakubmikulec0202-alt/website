@@ -298,9 +298,10 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
       <form id="poptavka" novalidate>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="two">
-          <label for="jmeno">Jméno<input id="jmeno" name="jmeno" autocomplete="name" required></label>
-          <label for="telefon">Telefon (zavoláme vám)<input id="telefon" name="telefon" type="tel" autocomplete="tel" required></label>
+          <label for="jmeno">Jméno<input id="jmeno" name="jmeno" autocomplete="given-name" required></label>
+          <label for="prijmeni">Příjmení<input id="prijmeni" name="prijmeni" autocomplete="family-name" required></label>
         </div>
+        <label for="telefon">Telefon (zavoláme vám)<input id="telefon" name="telefon" type="tel" autocomplete="tel" required></label>
         <label for="co">Co potřebujete přepravit<textarea id="co" name="co" required placeholder="Např. pohovka, skříň, postel, pračka"></textarea></label>
         <fieldset class="addr">
           <legend>Odkud (nakládka)</legend>
@@ -349,8 +350,8 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(form);
-      if (!String(d.get('jmeno') || '').trim() || !String(d.get('telefon') || '').trim() || !String(d.get('co') || '').trim()) {
-        say('Vyplňte prosím jméno, telefon a co potřebujete přepravit.');
+      if (!String(d.get('jmeno') || '').trim() || !String(d.get('prijmeni') || '').trim() || !String(d.get('telefon') || '').trim() || !String(d.get('co') || '').trim()) {
+        say('Vyplňte prosím jméno, příjmení, telefon a co potřebujete přepravit.');
         return;
       }
       var pscRe = /^\d{3}\s?\d{2}$/;
@@ -369,7 +370,7 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
         _subject: 'Nová poptávka z webu Veselí stěhovací',
         _template: 'table',
         _captcha: 'false',
-        Jméno: d.get('jmeno'), Telefon: d.get('telefon'), 'Co přepravit': d.get('co'),
+        Jméno: d.get('jmeno') + ' ' + d.get('prijmeni'), Telefon: d.get('telefon'), 'Co přepravit': d.get('co'),
         'Odkud (adresa)': d.get('odkud_ulice') + ', ' + d.get('odkud_psc') + ' ' + d.get('odkud_obec'),
         'Odkud (patro, výtah)': (d.get('odkud_patro') || '-') + ', výtah: ' + d.get('odkud_vytah'),
         'Kam (adresa)': d.get('kam_ulice') + ', ' + d.get('kam_psc') + ' ' + d.get('kam_obec'),
