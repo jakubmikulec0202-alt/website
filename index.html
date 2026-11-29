@@ -145,6 +145,25 @@ fieldset.addr { border: 3px solid var(--ink); margin: 0; padding: .9rem 1rem 1.1
 fieldset.addr legend { font-weight: 900; padding: 0 .4rem; font-size: 1.02rem; }
 .psc-obec { display: grid; grid-template-columns: .8fr 1.4fr; gap: 1rem; }
 @media (max-width: 520px) { .psc-obec { grid-template-columns: 1fr; } }
+.datefield { position: relative; }
+.datefield input { cursor: pointer; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") no-repeat right .75rem center / 22px; padding-right: 2.8rem; }
+.cal { position: absolute; z-index: 30; left: 0; bottom: 100%; margin-bottom: 6px; width: min(100%, 330px); background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); padding: .8rem; }
+.cal[hidden] { display: none; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+.cal-head strong { font-weight: 900; font-size: 1.05rem; }
+.cal-nav { font: inherit; font-size: 1.4rem; line-height: 1; font-weight: 900; width: 2.4rem; height: 2.4rem; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.cal-nav:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.cal-nav:disabled { opacity: .3; cursor: not-allowed; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cal-dow span { font-size: .75rem; font-weight: 800; text-transform: uppercase; color: #55554f; padding: .25rem 0; }
+.cal-day { font: inherit; font-weight: 700; padding: .5rem 0; border: 2px solid transparent; background: transparent; color: var(--ink); cursor: pointer; }
+.cal-day:hover:not(:disabled) { border-color: var(--ink); }
+.cal-day.today { border-color: var(--accent); }
+.cal-day.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cal-day:disabled { color: #b5b5ae; cursor: not-allowed; }
+.cal-foot { display: flex; justify-content: space-between; margin-top: .6rem; }
+.cal-foot button { font: inherit; font-weight: 800; background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: .3rem .2rem; }
+.cal :focus-visible, .datefield input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 select { font: inherit; font-weight: 500; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); padding: .65rem .75rem; width: 100%; border-radius: 0; }
 .status { border: 3px solid var(--ink); background: var(--accent); color: var(--on-accent); padding: .7rem .9rem; font-weight: 700; }
 form .btn { box-shadow: 5px 5px 0 var(--accent); }
@@ -327,7 +346,19 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
             <label for="kam_vytah">Výtah<select id="kam_vytah" name="kam_vytah"><option>Ne</option><option>Ano</option></select></label>
           </div>
         </fieldset>
-        <label for="kdy">Kdy se vám to hodí (datum)<input id="kdy" name="kdy" type="date"></label>
+        <div class="datefield">
+          <label for="kdy">Kdy se vám to hodí (datum)<input id="kdy" name="kdy" type="text" readonly placeholder="Vyberte datum v kalendáři" autocomplete="off" aria-haspopup="dialog" aria-expanded="false"></label>
+          <div class="cal" id="cal" role="dialog" aria-label="Výběr data" hidden>
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="calPrev" aria-label="Předchozí měsíc">&#8249;</button>
+              <strong id="calTitle" aria-live="polite"></strong>
+              <button type="button" class="cal-nav" id="calNext" aria-label="Další měsíc">&#8250;</button>
+            </div>
+            <div class="cal-grid cal-dow" aria-hidden="true"><span>Po</span><span>Út</span><span>St</span><span>Čt</span><span>Pá</span><span>So</span><span>Ne</span></div>
+            <div class="cal-grid" id="calDays"></div>
+            <div class="cal-foot"><button type="button" id="calToday">Dnes</button><button type="button" id="calClear">Smazat</button></div>
+          </div>
+        </div>
         <button class="btn" type="submit" id="odeslat">Odeslat poptávku</button>
         <div class="status" id="status" role="status" hidden></div>
       </form>
@@ -347,9 +378,57 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
     var status = document.getElementById('status');
     var btn = document.getElementById('odeslat');
     var kdy = document.getElementById('kdy');
-    var t0 = new Date(); t0.setMinutes(t0.getMinutes() - t0.getTimezoneOffset());
-    kdy.min = t0.toISOString().slice(0, 10);
-    function cz(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? (+m[3]) + '. ' + (+m[2]) + '. ' + m[1] : '-'; }
+    var cal = document.getElementById('cal');
+    var calDays = document.getElementById('calDays');
+    var calTitle = document.getElementById('calTitle');
+    var calPrev = document.getElementById('calPrev');
+    var calNext = document.getElementById('calNext');
+    var MONTHS = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];
+    function atMidnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+    var today = atMidnight(new Date());
+    var selected = null;
+    var view = new Date(today.getFullYear(), today.getMonth(), 1);
+    function fmt(d) { return d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear(); }
+    function same(a, b) { return a && b && a.getTime() === b.getTime(); }
+    function render() {
+      calTitle.textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
+      calPrev.disabled = view.getFullYear() === today.getFullYear() && view.getMonth() === today.getMonth();
+      calDays.innerHTML = '';
+      var offset = (view.getDay() + 6) % 7;
+      for (var i = 0; i < offset; i++) { calDays.appendChild(document.createElement('span')); }
+      var n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (var day = 1; day <= n; day++) {
+        (function (day) {
+          var dt = new Date(view.getFullYear(), view.getMonth(), day);
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cal-day' + (same(dt, today) ? ' today' : '') + (same(dt, selected) ? ' sel' : '');
+          b.textContent = day;
+          b.disabled = dt < today;
+          b.setAttribute('aria-label', fmt(dt));
+          if (same(dt, selected)) { b.setAttribute('aria-pressed', 'true'); }
+          b.addEventListener('click', function () { pick(dt); });
+          calDays.appendChild(b);
+        })(day);
+      }
+    }
+    function openCal() {
+      if (selected) { view = new Date(selected.getFullYear(), selected.getMonth(), 1); }
+      render(); cal.hidden = false; kdy.setAttribute('aria-expanded', 'true');
+    }
+    function closeCal() { cal.hidden = true; kdy.setAttribute('aria-expanded', 'false'); }
+    function pick(dt) { selected = dt; kdy.value = fmt(dt); closeCal(); kdy.focus(); }
+    kdy.addEventListener('click', function () { if (cal.hidden) { openCal(); } else { closeCal(); } });
+    kdy.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); openCal(); }
+      if (e.key === 'Escape') { closeCal(); }
+    });
+    cal.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeCal(); kdy.focus(); } });
+    calPrev.addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); });
+    calNext.addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); });
+    document.getElementById('calToday').addEventListener('click', function () { pick(today); });
+    document.getElementById('calClear').addEventListener('click', function () { selected = null; kdy.value = ''; closeCal(); });
+    document.addEventListener('click', function (e) { if (!cal.hidden && !e.target.closest('.datefield')) { closeCal(); } });
     function say(t) { status.textContent = t; status.hidden = false; }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -379,7 +458,7 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
         'Odkud (patro, výtah)': (d.get('odkud_patro') || '-') + ', výtah: ' + d.get('odkud_vytah'),
         'Kam (adresa)': d.get('kam_ulice') + ', ' + d.get('kam_psc') + ' ' + d.get('kam_obec'),
         'Kam (patro, výtah)': (d.get('kam_patro') || '-') + ', výtah: ' + d.get('kam_vytah'),
-        Kdy: cz(d.get('kdy'))
+        Kdy: d.get('kdy') || '-'
       };
       fetch('https://formsubmit.co/ajax/jakubmikulec0202@gmail.com', {
         method: 'POST',
@@ -387,7 +466,7 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
         body: JSON.stringify(body)
       }).then(function (r) { return r.json(); }).then(function (j) {
         if (j && (j.success === true || j.success === 'true')) {
-          form.reset();
+          form.reset(); selected = null;
           say('Děkujeme, poptávka je odeslaná. Ozveme se vám telefonicky.');
         } else { throw new Error('send'); }
       }).catch(function () {
