@@ -121,7 +121,15 @@ h3 { font-size: 1.25rem; font-weight: 900; letter-spacing: -.02em; margin: 0 0 .
 .area { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; }
 .area > * { min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 1.2rem 0 0; padding: 0; }
-.chips li { border: 3px solid var(--line); background: var(--bg); padding: .3rem .8rem; font-weight: 700; }
+.chips li { padding: 0; border: 0; }
+.chips li > span, .chips li > button { display: block; border: 3px solid var(--line); background: var(--bg); padding: .3rem .8rem; font: inherit; font-weight: 700; color: inherit; }
+.chips li > button { cursor: pointer; }
+.chips li > button:hover { border-color: var(--accent); }
+.chips li > button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.km { font-weight: 800; margin: 1.1rem 0 0; min-height: 3.2em; }
+.td { fill: currentColor; stroke: var(--bg); stroke-width: 2; cursor: pointer; }
+.td.on { fill: var(--accent); stroke: currentColor; stroke-width: 3; }
+.tl { font-size: 15px; font-weight: 900; fill: currentColor; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
 .area svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; color: var(--fg); }
 @media (max-width: 860px) { .area { grid-template-columns: 1fr; } }
 
@@ -315,17 +323,17 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
         <h2>Jezdíme do 35 km od Veselí nad Moravou</h2>
         <p>Stěhujeme v okolí Veselí do vzdálenosti 35 km. Pokud si nejste jistí, jestli k vám dojedeme, napište nám.</p>
         <ul class="chips">
-          <li>Veselí nad Moravou</li><li>Strážnice</li><li>Hodonín</li><li>Uherské Hradiště</li><li>Kyjov</li><li>Uherský Brod</li><li>Bzenec</li><li>a další obce v okruhu</li>
+          <li><span>Veselí nad Moravou</span></li><li><button type="button" data-town="straznice" aria-pressed="false">Strážnice</button></li><li><button type="button" data-town="hodonin" aria-pressed="false">Hodonín</button></li><li><button type="button" data-town="uh" aria-pressed="false">Uherské Hradiště</button></li><li><button type="button" data-town="kyjov" aria-pressed="false">Kyjov</button></li><li><button type="button" data-town="ub" aria-pressed="false">Uherský Brod</button></li><li><button type="button" data-town="bzenec" aria-pressed="false">Bzenec</button></li><li><span>a další obce v okruhu</span></li>
         </ul>
+        <p class="km" id="kmInfo" role="status">Střed mapky je Veselí nad Moravou. Klikněte na obec a uvidíte, kolik je to kilometrů vzdušnou čarou.</p>
       </div>
-      <svg viewBox="0 0 360 360" role="img" aria-label="Schéma okruhu 35 km kolem Veselí nad Moravou">
+      <svg viewBox="0 0 360 360" role="img" aria-label="Schéma okruhu 35 km kolem Veselí nad Moravou s obcemi a jejich vzdáleností">
         <circle cx="180" cy="180" r="168" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>
         <circle cx="180" cy="180" r="72" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity=".55"/>
         <circle cx="180" cy="180" r="14" fill="#2447ff" stroke="currentColor" stroke-width="5"/>
         <text x="180" y="50" text-anchor="middle" font-size="26" font-weight="900" fill="currentColor">35 km</text>
-        <text x="180" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor" opacity=".7">15 km</text>
-        <text x="180" y="232" text-anchor="middle" font-size="17" font-weight="900" fill="currentColor">Veselí nad Moravou</text>
-        <text x="180" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".7">schéma, ne přesná mapa</text>
+        <text x="258" y="186" text-anchor="start" font-size="14" font-weight="800" fill="currentColor" opacity=".7">15 km</text>
+        <g id="townLayer"></g>
       </svg>
     </div>
   </section>
@@ -506,6 +514,85 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
         say('Odeslání se nepovedlo. Zavolejte prosím na 777 696 022 nebo napište na jakubmikulec0202@gmail.com.');
       }).then(function () { btn.disabled = false; });
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    var C = { lat: 48.9533, lon: 17.3753 };
+    var SCALE = 168 / 35;
+    var TOWNS = {
+      straznice: { name: 'Strážnice', lat: 48.9, lon: 17.3225 },
+      hodonin: { name: 'Hodonín', lat: 48.8489, lon: 17.1324 },
+      uh: { name: 'Uherské Hradiště', lat: 49.0698, lon: 17.4597 },
+      kyjov: { name: 'Kyjov', lat: 49.01, lon: 17.1228 },
+      ub: { name: 'Uherský Brod', lat: 49.0253, lon: 17.6477 },
+      bzenec: { name: 'Bzenec', lat: 48.9731, lon: 17.2683 }
+    };
+    var NS = 'http://www.w3.org/2000/svg';
+    var layer = document.getElementById('townLayer');
+    var info = document.getElementById('kmInfo');
+    var buttons = document.querySelectorAll('.chips button[data-town]');
+    var rad = Math.PI / 180;
+    function km(t) {
+      var dLat = (t.lat - C.lat) * rad, dLon = (t.lon - C.lon) * rad;
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(C.lat * rad) * Math.cos(t.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+    function pos(t) {
+      var dx = (t.lon - C.lon) * rad * 6371 * Math.cos(C.lat * rad);
+      var dy = (t.lat - C.lat) * rad * 6371;
+      return { x: 180 + dx * SCALE, y: 180 - dy * SCALE };
+    }
+    function el(name, attrs) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) { e.setAttribute(k, attrs[k]); }
+      return e;
+    }
+    var line = el('line', { x1: 180, y1: 180, x2: 180, y2: 180, stroke: '#2447ff', 'stroke-width': 4, 'stroke-dasharray': '2 8', 'stroke-linecap': 'round', visibility: 'hidden' });
+    layer.appendChild(line);
+    var label = el('text', { class: 'tl', visibility: 'hidden' });
+    var dots = {};
+    Object.keys(TOWNS).forEach(function (id) {
+      var t = TOWNS[id], p = pos(t);
+      var g = el('g', { 'aria-hidden': 'true' });
+      g.appendChild(el('circle', { cx: p.x, cy: p.y, r: 15, fill: 'transparent' }));
+      var d = el('circle', { cx: p.x, cy: p.y, r: 7, class: 'td' });
+      g.appendChild(d);
+      g.style.cursor = 'pointer';
+      g.addEventListener('click', function () { select(id); });
+      layer.appendChild(g);
+      dots[id] = d;
+    });
+    layer.appendChild(label);
+    var current = null;
+    function select(id) {
+      if (current === id) { id = null; }
+      current = id;
+      Object.keys(dots).forEach(function (k) {
+        var on = k === id;
+        dots[k].setAttribute('class', on ? 'td on' : 'td');
+        dots[k].setAttribute('r', on ? 10 : 7);
+      });
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.town === id ? 'true' : 'false'); });
+      if (!id) {
+        line.setAttribute('visibility', 'hidden');
+        label.setAttribute('visibility', 'hidden');
+        info.textContent = 'Střed mapky je Veselí nad Moravou. Klikněte na obec a uvidíte, kolik je to kilometrů vzdušnou čarou.';
+        return;
+      }
+      var t = TOWNS[id], p = pos(t), d = Math.round(km(t));
+      line.setAttribute('x2', p.x); line.setAttribute('y2', p.y); line.setAttribute('visibility', 'visible');
+      label.textContent = t.name + ' · ' + d + ' km';
+      var w = label.textContent.length * 8.4;
+      var lx = Math.max(w / 2 + 6, Math.min(354 - w / 2, p.x));
+      label.setAttribute('text-anchor', 'middle');
+      label.setAttribute('x', lx);
+      label.setAttribute('y', p.y < 180 ? p.y - 17 : p.y + 29);
+      label.setAttribute('visibility', 'visible');
+      info.textContent = t.name + ': asi ' + d + ' km od Veselí nad Moravou vzdušnou čarou, po silnici o něco více. Je to v našem okruhu 35 km.';
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { select(b.dataset.town); }); });
   })();
 </script>
 
