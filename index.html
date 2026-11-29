@@ -327,7 +327,7 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
             <label for="kam_vytah">Výtah<select id="kam_vytah" name="kam_vytah"><option>Ne</option><option>Ano</option></select></label>
           </div>
         </fieldset>
-        <label for="kdy">Kdy se vám to hodí<input id="kdy" name="kdy" placeholder="Datum nebo období"></label>
+        <label for="kdy">Kdy se vám to hodí (datum)<input id="kdy" name="kdy" type="date"></label>
         <button class="btn" type="submit" id="odeslat">Odeslat poptávku</button>
         <div class="status" id="status" role="status" hidden></div>
       </form>
@@ -346,6 +346,10 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
     var form = document.getElementById('poptavka');
     var status = document.getElementById('status');
     var btn = document.getElementById('odeslat');
+    var kdy = document.getElementById('kdy');
+    var t0 = new Date(); t0.setMinutes(t0.getMinutes() - t0.getTimezoneOffset());
+    kdy.min = t0.toISOString().slice(0, 10);
+    function cz(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? (+m[3]) + '. ' + (+m[2]) + '. ' + m[1] : '-'; }
     function say(t) { status.textContent = t; status.hidden = false; }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -375,7 +379,7 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
         'Odkud (patro, výtah)': (d.get('odkud_patro') || '-') + ', výtah: ' + d.get('odkud_vytah'),
         'Kam (adresa)': d.get('kam_ulice') + ', ' + d.get('kam_psc') + ' ' + d.get('kam_obec'),
         'Kam (patro, výtah)': (d.get('kam_patro') || '-') + ', výtah: ' + d.get('kam_vytah'),
-        Kdy: d.get('kdy')
+        Kdy: cz(d.get('kdy'))
       };
       fetch('https://formsubmit.co/ajax/jakubmikulec0202@gmail.com', {
         method: 'POST',
