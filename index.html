@@ -141,6 +141,11 @@ input, textarea { font: inherit; font-weight: 500; color: var(--ink); background
 textarea { min-height: 96px; resize: vertical; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+fieldset.addr { border: 3px solid var(--ink); margin: 0; padding: .9rem 1rem 1.1rem; display: grid; gap: .8rem; min-width: 0; }
+fieldset.addr legend { font-weight: 900; padding: 0 .4rem; font-size: 1.02rem; }
+.psc-obec { display: grid; grid-template-columns: .8fr 1.4fr; gap: 1rem; }
+@media (max-width: 520px) { .psc-obec { grid-template-columns: 1fr; } }
+select { font: inherit; font-weight: 500; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); padding: .65rem .75rem; width: 100%; border-radius: 0; }
 .status { border: 3px solid var(--ink); background: var(--accent); color: var(--on-accent); padding: .7rem .9rem; font-weight: 700; }
 form .btn { box-shadow: 5px 5px 0 var(--accent); }
 form .btn:hover { box-shadow: 7px 7px 0 var(--accent); }
@@ -297,10 +302,30 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
           <label for="telefon">Telefon (zavoláme vám)<input id="telefon" name="telefon" type="tel" autocomplete="tel" required></label>
         </div>
         <label for="co">Co potřebujete přepravit<textarea id="co" name="co" required placeholder="Např. pohovka, skříň, postel, pračka"></textarea></label>
-        <div class="two">
-          <label for="odkud">Odkud<input id="odkud" name="odkud" placeholder="Obec a patro"></label>
-          <label for="kam">Kam<input id="kam" name="kam" placeholder="Obec a patro"></label>
-        </div>
+        <fieldset class="addr">
+          <legend>Odkud (nakládka)</legend>
+          <label for="odkud_ulice">Ulice a číslo domu<input id="odkud_ulice" name="odkud_ulice" autocomplete="section-odkud address-line1" placeholder="Např. Hlavní 123"></label>
+          <div class="psc-obec">
+            <label for="odkud_psc">PSČ<input id="odkud_psc" name="odkud_psc" inputmode="numeric" maxlength="6" autocomplete="section-odkud postal-code" placeholder="698 01"></label>
+            <label for="odkud_obec">Obec<input id="odkud_obec" name="odkud_obec" autocomplete="section-odkud address-level2" placeholder="Veselí nad Moravou"></label>
+          </div>
+          <div class="two">
+            <label for="odkud_patro">Patro<input id="odkud_patro" name="odkud_patro" placeholder="Např. 3. nebo přízemí"></label>
+            <label for="odkud_vytah">Výtah<select id="odkud_vytah" name="odkud_vytah"><option>Ne</option><option>Ano</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset class="addr">
+          <legend>Kam (vykládka)</legend>
+          <label for="kam_ulice">Ulice a číslo domu<input id="kam_ulice" name="kam_ulice" autocomplete="section-kam address-line1" placeholder="Např. Záhumenní 45"></label>
+          <div class="psc-obec">
+            <label for="kam_psc">PSČ<input id="kam_psc" name="kam_psc" inputmode="numeric" maxlength="6" autocomplete="section-kam postal-code" placeholder="696 11"></label>
+            <label for="kam_obec">Obec<input id="kam_obec" name="kam_obec" autocomplete="section-kam address-level2" placeholder="Obec"></label>
+          </div>
+          <div class="two">
+            <label for="kam_patro">Patro<input id="kam_patro" name="kam_patro" placeholder="Např. 2. nebo přízemí"></label>
+            <label for="kam_vytah">Výtah<select id="kam_vytah" name="kam_vytah"><option>Ne</option><option>Ano</option></select></label>
+          </div>
+        </fieldset>
         <label for="kdy">Kdy se vám to hodí<input id="kdy" name="kdy" placeholder="Datum nebo období"></label>
         <button class="btn" type="submit" id="odeslat">Odeslat poptávku</button>
         <div class="status" id="status" role="status" hidden></div>
@@ -328,6 +353,15 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
         say('Vyplňte prosím jméno, telefon a co potřebujete přepravit.');
         return;
       }
+      var pscRe = /^\d{3}\s?\d{2}$/;
+      var need = ['odkud_ulice', 'odkud_obec', 'kam_ulice', 'kam_obec'];
+      for (var i = 0; i < need.length; i++) {
+        if (!String(d.get(need[i]) || '').trim()) { say('Vyplňte prosím adresu nakládky i vykládky (ulice a číslo, obec).'); return; }
+      }
+      if (!pscRe.test(String(d.get('odkud_psc') || '').trim()) || !pscRe.test(String(d.get('kam_psc') || '').trim())) {
+        say('Zkontrolujte prosím PSČ u obou adres (5 číslic, např. 698 01).');
+        return;
+      }
       if (d.get('_honey')) { return; }
       btn.disabled = true;
       say('Odesílám…');
@@ -336,7 +370,11 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
         _template: 'table',
         _captcha: 'false',
         Jméno: d.get('jmeno'), Telefon: d.get('telefon'), 'Co přepravit': d.get('co'),
-        Odkud: d.get('odkud'), Kam: d.get('kam'), Kdy: d.get('kdy')
+        'Odkud (adresa)': d.get('odkud_ulice') + ', ' + d.get('odkud_psc') + ' ' + d.get('odkud_obec'),
+        'Odkud (patro, výtah)': (d.get('odkud_patro') || '-') + ', výtah: ' + d.get('odkud_vytah'),
+        'Kam (adresa)': d.get('kam_ulice') + ', ' + d.get('kam_psc') + ' ' + d.get('kam_obec'),
+        'Kam (patro, výtah)': (d.get('kam_patro') || '-') + ', výtah: ' + d.get('kam_vytah'),
+        Kdy: d.get('kdy')
       };
       fetch('https://formsubmit.co/ajax/jakubmikulec0202@gmail.com', {
         method: 'POST',
