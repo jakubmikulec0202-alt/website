@@ -168,9 +168,17 @@ select { font: inherit; font-weight: 500; color: var(--ink); background: var(--p
 .status { border: 3px solid var(--ink); background: var(--accent); color: var(--on-accent); padding: .7rem .9rem; font-weight: 700; }
 form .btn { box-shadow: 5px 5px 0 var(--accent); }
 form .btn:hover { box-shadow: 7px 7px 0 var(--accent); }
-.about { margin-top: 2rem; background: var(--bg); border: 3px solid var(--line); border-left: 12px solid var(--accent); padding: 1.1rem 1.3rem; max-width: 70ch; }
-.about h3 { margin-bottom: .3rem; }
-.about p { margin: 0; color: var(--muted); }
+.pill { display: inline-block; margin: 1.3rem 0 0; padding: .4rem .85rem; background: #fff; color: var(--ink); font-weight: 800; border: 3px solid var(--ink); }
+.aboutus { background: var(--ink); color: #fff; border-block: 3px solid var(--line); }
+.aboutus .label { color: #9fb0ff; }
+.aboutus .grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2.5rem; align-items: center; }
+.aboutus .grid > * { min-width: 0; }
+.aboutus p { font-size: 1.15rem; max-width: 52ch; margin: 0 0 1rem; }
+.facts { display: grid; gap: 1rem; }
+.fact { background: var(--accent); color: #fff; padding: 1rem 1.3rem; border: 3px solid #fff; box-shadow: 6px 6px 0 #fff; }
+.fact b { display: block; font-size: 1.9rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+.fact span { font-weight: 700; }
+@media (max-width: 860px) { .aboutus .grid { grid-template-columns: 1fr; } }
 .price { border: 3px solid var(--on-accent); padding: 1rem 1.1rem; margin-top: 1.4rem; max-width: 44ch; font-weight: 700; }
 .price b { display: block; font-size: 1.35rem; font-weight: 900; letter-spacing: -.02em; margin-bottom: .2rem; }
 
@@ -190,6 +198,7 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
     </a>
     <nav aria-label="Hlavní menu">
       <a class="nav-link" href="#sluzby">Služby</a>
+      <a class="nav-link" href="#o-nas">O nás</a>
       <a class="nav-link" href="#jak">Jak to funguje</a>
       <a class="nav-link" href="#oblast">Oblast</a>
       <a class="btn small" href="#kontakt">Poptávka</a>
@@ -205,6 +214,7 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
         <p class="eyebrow">Veselí nad Moravou a okolí do 35 km</p>
         <h1>Nábytek naložíme, odvezeme a vyneseme až na místo.</h1>
         <p class="lead">Stěhování a přeprava nábytku bez shánění pomocníků. Stačí vyplnit formulář, zavoláme vám a cenu domluvíme podle náročnosti.</p>
+        <p class="pill">Jsme studenti · stěhujeme od pátku do neděle</p>
         <div class="cta-row">
           <a class="btn" href="#kontakt">Nezávazná poptávka</a>
           <a class="btn ghost" href="#jak">Jak to funguje</a>
@@ -266,9 +276,21 @@ footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-co
           <p>Cena se řídí náročností: množstvím nábytku, vzdáleností, patry a přístupem. Domluvíme se telefonicky.</p>
         </article>
       </div>
-      <div class="about">
-        <h3>Jsme studenti</h3>
-        <p>Stěhováním si přivyděláváme, a proto v týdnu nemůžeme. Stěhujeme jen o víkendech, od pátku do neděle.</p>
+    </div>
+  </section>
+
+  <section id="o-nas" class="aboutus">
+    <div class="wrap grid">
+      <div>
+        <p class="label">O nás</p>
+        <h2>Jsme studenti, kteří vám pomůžou se stěhováním.</h2>
+        <p>Stěhováním si přivyděláváme při studiu. Nábytek naložíme, odvezeme a vyneseme přímo na místo, takže nemusíte shánět pomocníky ani tahat těžké kusy.</p>
+        <p>V týdnu studujeme, a proto stěhujeme jen od pátku do neděle. Termín i cenu domluvíme telefonicky podle náročnosti.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Studenti</b><span>stěhováním si přivyděláváme</span></div>
+        <div class="fact"><b>Pá – Ne</b><span>stěhujeme jen o víkendech</span></div>
+        <div class="fact"><b>do 35 km</b><span>od Veselí nad Moravou</span></div>
       </div>
     </div>
   </section>
