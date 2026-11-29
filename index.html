@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veselí stěhovací – stěhování nábytku Veselí nad Moravou a okolí</title>
+<meta name="description" content="Stěhování a přeprava nábytku z Veselí nad Moravou a okolí do 50 km. Nábytek naložíme, odvezeme a vyneseme přímo na místo. Cena dohodou podle náročnosti.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2447ff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Veselí stěhovací – stěhování a přeprava nábytku">
+<meta property="og:description" content="Nábytek naložíme, odvezeme a vyneseme přímo na místo. Veselí nad Moravou a okolí do 50 km.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  "name": "Veselí stěhovací",
+  "description": "Stěhování a přeprava nábytku. Nábytek naložíme, odvezeme a vyneseme přímo na místo. Cena dohodou podle náročnosti.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Veselí nad Moravou", "addressCountry": "CZ" },
+  "telephone": "+420777696022",
+  "email": "jakubmikulec0202@gmail.com",
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 48.953, "longitude": 17.374 },
+    "geoRadius": 50000
+  }
+}
+</script>
+<style>
+/* Layout: modrá hero plocha, černý pruh s výhodami, ostré karty s tvrdým stínem, jeden výrazný akcent. */
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #55554f;
+  --surface: #f2f2ed;
+  --line: #111111;
+  --accent: #2447ff;
+  --on-accent: #ffffff;
+  --ink: #111111;
+  --paper: #ffffff;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212; --fg: #f2f2ee; --muted: #a9a9a1; --surface: #1c1c1a; --line: #f2f2ee;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121212; --fg: #f2f2ee; --muted: #a9a9a1; --surface: #1c1c1a; --line: #f2f2ee;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-size: 17px; line-height: 1.55; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.on-accent :focus-visible { outline-color: var(--on-accent); }
+
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.ribbon { background: var(--ink); color: var(--on-accent); font-size: .82rem; font-weight: 700; text-align: center; padding: .5rem 0; }
+.ribbon .wrap { padding-block: 0; }
+
+.site-header { background: var(--bg); border-bottom: 3px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
+.logo { display: flex; align-items: center; gap: .65rem; text-decoration: none; font-weight: 900; font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.05; }
+.mark { width: 40px; height: 40px; flex: none; background: var(--accent); border: 3px solid var(--line); display: grid; place-items: center; }
+.mark svg { width: 26px; height: 26px; }
+nav { display: flex; align-items: center; gap: 1.4rem; }
+nav a { font-weight: 700; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.btn {
+  display: inline-block; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer;
+  padding: .85rem 1.3rem; border: 3px solid var(--ink); background: var(--ink); color: #fff;
+  box-shadow: 5px 5px 0 var(--paper); transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--paper); }
+.btn.ghost { background: transparent; color: var(--on-accent); border-color: var(--on-accent); box-shadow: none; }
+.btn.ghost:hover { background: var(--on-accent); color: var(--accent); transform: none; }
+.btn.small { padding: .55rem 1rem; background: var(--accent); color: var(--on-accent); border-color: var(--line); box-shadow: 3px 3px 0 var(--line); }
+.btn.small:hover { box-shadow: 5px 5px 0 var(--line); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+
+.hero { background: var(--accent); color: var(--on-accent); border-bottom: 3px solid var(--line); }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; padding-block: clamp(2rem, 6vw, 4.5rem); }
+.hero .wrap > * { min-width: 0; }
+.eyebrow { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; margin: 0; }
+h1 { font-size: clamp(2.3rem, 6.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 900; margin: .7rem 0 1rem; text-wrap: balance; }
+.lead { font-size: 1.2rem; max-width: 34ch; margin: 0; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: 1.8rem; }
+.hero svg { display: block; width: 100%; height: auto; max-width: 100%; }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+.strip { background: var(--ink); color: var(--paper); border-bottom: 3px solid var(--line); }
+.strip ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); list-style: none; margin: 0; padding: 0; }
+.strip li { display: flex; align-items: center; gap: .75rem; padding: 1.1rem 0; font-weight: 800; }
+.strip li::before { content: ""; width: 12px; height: 12px; flex: none; background: #7e93ff; }
+
+section { padding-block: clamp(2.5rem, 7vw, 5rem); }
+.alt { background: var(--surface); }
+h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); letter-spacing: -.03em; font-weight: 900; line-height: 1.05; margin: .4rem 0 1.8rem; text-wrap: balance; }
+.label { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1.6rem; }
+.card { background: var(--bg); border: 3px solid var(--line); padding: 1.4rem; box-shadow: 6px 6px 0 var(--accent); min-width: 0; }
+.card svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; margin-bottom: .8rem; }
+h3 { font-size: 1.25rem; font-weight: 900; letter-spacing: -.02em; margin: 0 0 .5rem; }
+.card p { margin: 0; color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1.6rem; }
+.step { border-top: 6px solid var(--line); padding-top: 1rem; min-width: 0; }
+.num { font-size: 3.4rem; font-weight: 900; line-height: 1; letter-spacing: -.04em; margin: 0 0 .4rem; }
+.step p { margin: 0; color: var(--muted); }
+.step p.num { color: var(--fg); margin: 0 0 .4rem; }
+
+.area { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; }
+.area > * { min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 1.2rem 0 0; padding: 0; }
+.chips li { border: 3px solid var(--line); background: var(--bg); padding: .3rem .8rem; font-weight: 700; }
+.area svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; color: var(--fg); }
+@media (max-width: 860px) { .area { grid-template-columns: 1fr; } }
+
+.contact { background: var(--accent); color: var(--on-accent); border-top: 3px solid var(--line); }
+.contact .label { color: var(--on-accent); opacity: .85; }
+.contact .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+.contact .grid > * { min-width: 0; }
+@media (max-width: 860px) { .contact .grid { grid-template-columns: 1fr; } }
+dl { margin: 1.4rem 0 0; display: grid; gap: 1rem; }
+dt { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+dd { margin: .15rem 0 0; overflow-wrap: anywhere; font-size: 1.35rem; font-weight: 900; letter-spacing: -.02em; }
+.ph { border-bottom: 3px dashed currentColor; }
+.note { font-size: .9rem; margin-top: 1.2rem; max-width: 40ch; }
+form { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 1.4rem; display: grid; gap: 1rem; }
+label { display: grid; gap: .3rem; font-weight: 800; font-size: .95rem; }
+input, textarea { font: inherit; font-weight: 500; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); padding: .65rem .75rem; width: 100%; border-radius: 0; }
+textarea { min-height: 96px; resize: vertical; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+.status { border: 3px solid var(--ink); background: var(--accent); color: var(--on-accent); padding: .7rem .9rem; font-weight: 700; }
+form .btn { box-shadow: 5px 5px 0 var(--accent); }
+form .btn:hover { box-shadow: 7px 7px 0 var(--accent); }
+.price { border: 3px solid var(--on-accent); padding: 1rem 1.1rem; margin-top: 1.4rem; max-width: 44ch; font-weight: 700; }
+.price b { display: block; font-size: 1.35rem; font-weight: 900; letter-spacing: -.02em; margin-bottom: .2rem; }
+
+footer { background: var(--ink); color: var(--paper); font-size: .9rem; }
+footer .wrap { padding-block: 1.4rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+</style>
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Veselí stěhovací, úvod">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><rect x="3" y="10" width="21" height="17"/><path d="M24 16h8l5 6v5H24z"/><circle cx="12" cy="30" r="3.5" fill="#2447ff"/><circle cx="31" cy="30" r="3.5" fill="#2447ff"/></svg>
+      </span>
+      <span>Veselí<br>stěhovací</span>
+    </a>
+    <nav aria-label="Hlavní menu">
+      <a class="nav-link" href="#sluzby">Služby</a>
+      <a class="nav-link" href="#jak">Jak to funguje</a>
+      <a class="nav-link" href="#oblast">Oblast</a>
+      <a class="btn small" href="#kontakt">Poptávka</a>
+    </nav>
+  </div>
+</header>
+<style>@media (max-width: 760px) { .nav-link { display: none; } }</style>
+
+<main id="top">
+  <div class="hero on-accent">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Veselí nad Moravou a okolí do 50 km</p>
+        <h1>Nábytek naložíme, odvezeme a vyneseme až na místo.</h1>
+        <p class="lead">Stěhování a přeprava nábytku bez shánění pomocníků. Stačí vyplnit formulář, zavoláme vám a cenu domluvíme podle náročnosti.</p>
+        <div class="cta-row">
+          <a class="btn" href="#kontakt">Nezávazná poptávka</a>
+          <a class="btn ghost" href="#jak">Jak to funguje</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 560 360" role="img" aria-label="Stěhovací dodávka a pohovka připravená k naložení">
+        <line x1="10" y1="318" x2="550" y2="318" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <rect x="150" y="104" width="272" height="176" rx="6" fill="#111"/>
+        <path d="M422 148h62l51 62v70H422z" fill="#111" stroke-linejoin="round"/>
+        <path d="M440 164h40l32 40H440z" fill="#fff"/>
+        <text x="286" y="186" text-anchor="middle" font-size="40" font-weight="900" fill="#ffffff" letter-spacing="-1">VESELÍ</text>
+        <text x="286" y="226" text-anchor="middle" font-size="26" font-weight="900" fill="#8fa3ff" letter-spacing="1">STĚHOVACÍ</text>
+        <circle cx="230" cy="284" r="34" fill="#222" stroke="#fff" stroke-width="8"/><circle cx="230" cy="284" r="11" fill="#2447ff"/>
+        <circle cx="474" cy="284" r="34" fill="#222" stroke="#fff" stroke-width="8"/><circle cx="474" cy="284" r="11" fill="#2447ff"/>
+        <rect x="18" y="230" width="112" height="50" rx="6" fill="#fff" stroke="#111" stroke-width="6"/>
+        <rect x="18" y="192" width="112" height="46" rx="6" fill="#fff" stroke="#111" stroke-width="6"/>
+        <rect x="8" y="212" width="26" height="68" rx="8" fill="#fff" stroke="#111" stroke-width="6"/>
+        <rect x="114" y="212" width="26" height="68" rx="8" fill="#fff" stroke="#111" stroke-width="6"/>
+        <rect x="40" y="132" width="70" height="52" fill="#c9d3ff" stroke="#111" stroke-width="6"/>
+        <path d="M40 150h70M75 132v18" stroke="#111" stroke-width="6" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>Okruh 50 km od Veselí</li>
+        <li>Naložení i vynesení</li>
+        <li>Cena dohodou</li>
+        <li>Nezávazná poptávka</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="sluzby">
+    <div class="wrap">
+      <p class="label">Služby</p>
+      <h2>Co pro vás uděláme</h2>
+      <div class="cards">
+        <article class="card">
+          <svg viewBox="0 0 42 42" aria-hidden="true"><rect x="6" y="14" width="30" height="22"/><path d="M6 14l15-8 15 8M21 6v30"/></svg>
+          <h3>Stěhování nábytku</h3>
+          <p>Z bytu do bytu, z domu do domu. Nábytek naložíme, odvezeme a vyneseme přímo tam, kam patří.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="12" width="21" height="17"/><path d="M24 18h8l6 6v5H24z"/><circle cx="12" cy="32" r="3.5"/><circle cx="31" cy="32" r="3.5"/></svg>
+          <h3>Přeprava nábytku</h3>
+          <p>Nový nábytek z obchodu nebo bazaru? Přivezeme ho až domů, i když se nestěhujete.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 36h9v-9h9v-9h9v-9h5"/></svg>
+          <h3>Vynášení po schodech</h3>
+          <p>Patra, schody, úzké chodby. Těžké kusy neseme my, ne vaše záda.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 5h16l16 16-16 16L5 21z"/><circle cx="14" cy="14" r="2.5"/></svg>
+          <h3>Cena dohodou</h3>
+          <p>Cena se řídí náročností: množstvím nábytku, vzdáleností, patry a přístupem. Domluvíme se telefonicky.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="jak" class="alt">
+    <div class="wrap">
+      <p class="label">Postup</p>
+      <h2>Jak to funguje</h2>
+      <div class="steps">
+        <div class="step"><p class="num">1</p><h3>Vyplňte formulář</h3><p>Napište, co vezeme, odkud a kam, a kdy se vám to hodí.</p></div>
+        <div class="step"><p class="num">2</p><h3>Zavoláme vám</h3><p>Telefonicky upřesníme termín a domluvíme cenu podle náročnosti.</p></div>
+        <div class="step"><p class="num">3</p><h3>Naložíme a odvezeme</h3><p>Nábytek naložíme, odvezeme a vyneseme přímo na místo.</p></div>
+        <div class="step"><p class="num">4</p><h3>Vyneseme, hotovo</h3><p>Nábytek vyneseme tam, kam patří, a vy se můžete zabydlet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="oblast">
+    <div class="wrap area">
+      <div>
+        <p class="label">Oblast</p>
+        <h2>Jezdíme do 50 km od Veselí nad Moravou</h2>
+        <p>Stěhujeme v celém okolí Veselí a dál, až do vzdálenosti 50 km. Pokud si nejste jistí, jestli k vám dojedeme, napište nám.</p>
+        <ul class="chips">
+          <li>Veselí nad Moravou</li><li>Strážnice</li><li>Hodonín</li><li>Uherské Hradiště</li><li>Kyjov</li><li>Uherský Brod</li><li>Bzenec</li><li>a další obce v okruhu</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 360 360" role="img" aria-label="Schéma okruhu 50 km kolem Veselí nad Moravou">
+        <circle cx="180" cy="180" r="168" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>
+        <circle cx="180" cy="180" r="84" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity=".55"/>
+        <circle cx="180" cy="180" r="14" fill="#2447ff" stroke="currentColor" stroke-width="5"/>
+        <text x="180" y="50" text-anchor="middle" font-size="26" font-weight="900" fill="currentColor">50 km</text>
+        <text x="180" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor" opacity=".7">25 km</text>
+        <text x="180" y="232" text-anchor="middle" font-size="17" font-weight="900" fill="currentColor">Veselí nad Moravou</text>
+        <text x="180" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".7">schéma, ne přesná mapa</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="kontakt" class="contact on-accent">
+    <div class="wrap grid">
+      <div>
+        <p class="label">Kontakt</p>
+        <h2>Napište nám, co a kam vezeme</h2>
+        <p>Vyplňte formulář. Na základě něj se vám ozveme telefonicky a vše domluvíme. Poptávka vás k ničemu nezavazuje.</p>
+        <div class="price"><b>Cena dohodou</b>Podle náročnosti: množství nábytku, vzdálenost, patra a přístup. Domluvíme se telefonicky po vyplnění formuláře.</div>
+        <dl>
+          <div><dt>Telefon</dt><dd><a href="tel:+420777696022">777 696 022</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:jakubmikulec0202@gmail.com">jakubmikulec0202@gmail.com</a></dd></div>
+          <div><dt>Působíme</dt><dd>Veselí nad Moravou + 50 km</dd></div>
+        </dl>
+      </div>
+      <form id="poptavka" novalidate>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="two">
+          <label for="jmeno">Jméno<input id="jmeno" name="jmeno" autocomplete="name" required></label>
+          <label for="telefon">Telefon (zavoláme vám)<input id="telefon" name="telefon" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label for="co">Co potřebujete přepravit<textarea id="co" name="co" required placeholder="Např. pohovka, skříň, postel, pračka"></textarea></label>
+        <div class="two">
+          <label for="odkud">Odkud<input id="odkud" name="odkud" placeholder="Obec a patro"></label>
+          <label for="kam">Kam<input id="kam" name="kam" placeholder="Obec a patro"></label>
+        </div>
+        <label for="kdy">Kdy se vám to hodí<input id="kdy" name="kdy" placeholder="Datum nebo období"></label>
+        <button class="btn" type="submit" id="odeslat">Odeslat poptávku</button>
+        <div class="status" id="status" role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Veselí stěhovací · Veselí nad Moravou</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('poptavka');
+    var status = document.getElementById('status');
+    var btn = document.getElementById('odeslat');
+    function say(t) { status.textContent = t; status.hidden = false; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(form);
+      if (!String(d.get('jmeno') || '').trim() || !String(d.get('telefon') || '').trim() || !String(d.get('co') || '').trim()) {
+        say('Vyplňte prosím jméno, telefon a co potřebujete přepravit.');
+        return;
+      }
+      if (d.get('_honey')) { return; }
+      btn.disabled = true;
+      say('Odesílám…');
+      var body = {
+        _subject: 'Nová poptávka z webu Veselí stěhovací',
+        _template: 'table',
+        _captcha: 'false',
+        Jméno: d.get('jmeno'), Telefon: d.get('telefon'), 'Co přepravit': d.get('co'),
+        Odkud: d.get('odkud'), Kam: d.get('kam'), Kdy: d.get('kdy')
+      };
+      fetch('https://formsubmit.co/ajax/jakubmikulec0202@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && (j.success === true || j.success === 'true')) {
+          form.reset();
+          say('Děkujeme, poptávka je odeslaná. Ozveme se vám telefonicky.');
+        } else { throw new Error('send'); }
+      }).catch(function () {
+        say('Odeslání se nepovedlo. Zavolejte prosím na 777 696 022 nebo napište na jakubmikulec0202@gmail.com.');
+      }).then(function () { btn.disabled = false; });
+    });
+  })();
+</script>
+
+</body>
+</html>
